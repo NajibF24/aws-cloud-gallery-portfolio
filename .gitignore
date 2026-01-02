@@ -1,0 +1,12 @@
+# Folder Terraform (JANGAN DIHAPUS BARIS INI)
+.terraform/
+terraform/.terraform/
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
+
+# Kunci SSH (SANGAT PENTING)
+*.pem
+
+# File Sistem
+.DS_Store

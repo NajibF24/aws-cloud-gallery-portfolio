@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Cloud Gallery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <nav class="bg-indigo-600 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center text-white space-x-2">
+                <i class="fa-solid fa-cloud text-2xl"></i>
+                <span class="font-bold text-xl tracking-wide">CloudGallery JKT</span>
+            </div>
+            <div class="text-indigo-100 text-sm">
+                Runs on AWS (EC2 + S3 + RDS)
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 py-10">
+        
+        <div class="bg-white rounded-xl shadow-md p-8 mb-10 max-w-2xl mx-auto border-t-4 border-indigo-500">
+            <h2 class="text-2xl font-bold mb-6 text-gray-700">Upload New Memory</h2>
+            <form action="/" method="post" enctype="multipart/form-data" class="space-y-4">
+                <div class="flex items-center justify-center w-full">
+                    <label for="dropzone-file" class="flex flex-col items-center justify-center w-full h-32 border-2 border-indigo-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100 transition">
+                        <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                            <i class="fa-solid fa-cloud-arrow-up text-3xl text-indigo-400 mb-2"></i>
+                            <p class="text-sm text-gray-500"><span class="font-semibold">Click to upload</span> or drag and drop</p>
+                            <p class="text-xs text-gray-400">PNG, JPG, GIF (Max 5MB)</p>
+                        </div>
+                        <input id="dropzone-file" name="file" type="file" class="hidden" required />
+                    </label>
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300 shadow-md">
+                    Upload to S3 Bucket
+                </button>
+            </form>
+        </div>
+
+        <h3 class="text-xl font-bold mb-6 text-gray-700 border-b pb-2">Recent Uploads</h3>
+        
+        {% if files %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {% for file in files %}
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition duration-300 transform hover:-translate-y-1">
+                <div class="h-48 overflow-hidden bg-gray-200">
+                    <img src="{{ file.url }}" alt="Image" class="w-full h-full object-cover">
+                </div>
+                <div class="p-4">
+                    <p class="text-sm font-medium text-gray-900 truncate" title="{{ file.name }}">{{ file.name }}</p>
+                    <p class="text-xs text-gray-500 mt-1"><i class="far fa-clock"></i> {{ file.date }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-20 text-gray-400">
+            <i class="fa-regular fa-image text-6xl mb-4"></i>
+            <p class="text-lg">No images found. Start uploading!</p>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <footer class="text-center py-6 text-gray-400 text-sm">
+        &copy; 2025 DevOps Portfolio Project. Hosted in ap-southeast-3.
+    </footer>
+</body>
+</html>
